@@ -1,0 +1,255 @@
+/* 기본 스타일 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans KR", Arial, sans-serif;
+  background: linear-gradient(135deg, #f3f7fb, #e9f0f8);
+  color: #1f2d3d;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* 메인 카드 */
+.app-card {
+  width: 100%;
+  max-width: 760px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(31, 45, 61, 0.12);
+  padding: 40px 32px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #4b6b9c;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  color: #18314f;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: #5b6b7e;
+}
+
+/* 질문 영역 */
+.question-box,
+.timer-box {
+  background: #f8fbff;
+  border: 1px solid #e0eaf5;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.label {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #4b6b9c;
+}
+
+#question-text {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: #24364a;
+}
+
+/* 타이머 */
+.timer {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #18314f;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.timer.warning {
+  color: #e85d4f;
+}
+
+.timer-message {
+  margin: 0;
+  color: #5b6b7e;
+}
+
+/* 버튼 */
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(24, 49, 79, 0.15);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#start-button {
+  background: #18314f;
+  color: #ffffff;
+}
+
+#start-button.active {
+  background: #f28c28;
+}
+
+#start-button.paused {
+  background: #2f7d5f;
+}
+
+#complete-button {
+  background: #eaf2fb;
+  color: #18314f;
+}
+
+#next-button {
+  background: #dfeaf7;
+  color: #18314f;
+}
+
+.app-card.completed {
+  border: 2px solid #38a169;
+  animation: completePulse 0.7s ease;
+}
+
+.timer-box.completed {
+  background: #f1fff5;
+  border-color: #7dd3a8;
+}
+
+.timer.completed {
+  color: #2f855a;
+  animation: completePop 0.7s ease;
+}
+
+@keyframes completePulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes completePop {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 연습 횟수 */
+.practice-count {
+  margin-top: 18px;
+  color: #4b6b9c;
+  font-weight: 600;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.practice-count:hover {
+  color: #18314f;
+  text-decoration: underline;
+}
+
+.review-list {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e0eaf5;
+  border-radius: 14px;
+  background: #f8fbff;
+}
+
+.review-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #edf3f9;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #24364a;
+}
+
+.review-item span {
+  color: #5b6b7e;
+  font-size: 0.95rem;
+}
+
+.review-empty {
+  margin: 0;
+  color: #5b6b7e;
+  font-size: 0.95rem;
+}
+
+/* 반응형 */
+@media (max-width: 600px) {
+  .app-card {
+    padding: 28px 20px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .timer {
+    font-size: 3rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
